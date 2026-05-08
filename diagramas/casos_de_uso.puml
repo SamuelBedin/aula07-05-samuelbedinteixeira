@@ -1,0 +1,30 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Funcionário/\nAdministrador" as Admin
+actor "Espectador" as Esp
+
+rectangle "Sistema de Cinema" {
+    usecase "Cadastrar Cinema" as UC1
+    usecase "Cadastrar Filme" as UC2
+    usecase "Cadastrar Sessão" as UC3
+    usecase "Registrar Público\nda Sessão" as UC4
+    usecase "Listar Filmes\nem Cartaz" as UC5
+    usecase "Consultar\nInformações do Filme" as UC6
+    usecase "Consultar Público\npor Sessão" as UC7
+    usecase "Totalizar Público\npor Filme" as UC8
+    usecase "Totalizar Público\npor Cinema" as UC9
+}
+
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+Admin --> UC7
+Admin --> UC8
+Admin --> UC9
+
+Esp --> UC5
+Esp --> UC6
+@enduml

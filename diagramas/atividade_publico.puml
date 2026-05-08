@@ -1,0 +1,20 @@
+@startuml
+title Atividade: Registrar Público da Sessão
+
+start
+:Funcionário seleciona "Registrar Público";
+:Sistema lista sessões do dia;
+:Funcionário seleciona a sessão;
+:Funcionário informa a quantidade de público;
+if (Público informado é válido (>= 0)?) then (não)
+    :Exibir erro "Valor inválido";
+    stop
+endif
+if (Público > capacidade do cinema?) then (sim)
+    :Exibir aviso "Público excede capacidade";
+endif
+:Sistema registra o público da sessão;
+:Sistema persiste no banco de dados;
+:Exibir total acumulado da sessão;
+stop
+@enduml

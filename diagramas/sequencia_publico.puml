@@ -1,0 +1,26 @@
+@startuml
+title Sequência: Registrar Público da Sessão
+
+actor Funcionario
+participant View
+participant Controller
+participant Service
+participant Repository
+database SQLite
+
+Funcionario -> View : seleciona sessão e informa público
+View -> Controller : registrar_publico(sessao_id, publico)
+Controller -> Service : registrar_publico(sessao_id, publico)
+Service -> Service : validar(publico >= 0)
+Service -> Repository : salvar_registro(sessao_id, publico)
+Repository -> SQLite : INSERT registro_publico
+SQLite --> Repository : OK
+Repository --> Service : OK
+Service -> Repository : total_por_sessao(sessao_id)
+Repository -> SQLite : SELECT SUM(publico)
+SQLite --> Repository : total
+Repository --> Service : total
+Service --> Controller : total
+Controller -> View : total acumulado
+View -> Funcionario : exibe total da sessão
+@enduml

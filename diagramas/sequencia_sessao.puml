@@ -1,0 +1,30 @@
+@startuml
+title Sequência: Cadastrar Sessão
+
+actor Funcionario
+participant View
+participant Controller
+participant Service
+participant Repository
+database SQLite
+
+Funcionario -> View : preenche dados\n(cinema_id, filme_id, data, horario, sala)
+View -> Controller : cadastrar_sessao(cinema_id, filme_id, data, horario, sala)
+Controller -> Service : criar_sessao(cinema_id, filme_id, data, horario, sala)
+Service -> Repository : buscar_cinema(cinema_id)
+Repository -> SQLite : SELECT cinema
+SQLite --> Repository : cinema
+Repository --> Service : cinema
+Service -> Repository : buscar_filme(filme_id)
+Repository -> SQLite : SELECT filme
+SQLite --> Repository : filme
+Repository --> Service : filme
+Service -> Service : validar_conflito_horario()
+Service -> Repository : salvar_sessao(sessao)
+Repository -> SQLite : INSERT sessao
+SQLite --> Repository : OK
+Repository --> Service : OK
+Service --> Controller : sucesso
+Controller -> View : resultado
+View -> Funcionario : mensagem de sucesso
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Cinema {
+    id: int
+    nome: str
+    cidade: str
+    estado: str
+    capacidade: int
+    endereco: str
+}
+
+class Sessao {
+    id: int
+    horario: str
+    data: str
+    sala: int
+}
+
+class Filme {
+    id: int
+    titulo: str
+    duracao_min: int
+    genero: str
+    classificacao: str
+    sinopse: str
+}
+
+class Pessoa {
+    id: int
+    nome: str
+}
+
+class RegistroPublico {
+    id: int
+    data: str
+    publico: int
+}
+
+Cinema "1" --> "0..*" Sessao : realiza
+Sessao "0..*" --> "1" Filme : exibe
+Filme "0..*" --> "0..*" Pessoa : elenco/diretores
+Sessao "1" --> "0..*" RegistroPublico : gera
+@enduml

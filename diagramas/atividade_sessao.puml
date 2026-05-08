@@ -1,0 +1,20 @@
+@startuml
+title Atividade: Cadastrar Sessão
+
+start
+:Funcionário seleciona "Cadastrar Sessão";
+:Sistema exibe formulário;
+:Funcionário informa cinema, filme, data, horário e sala;
+if (Cinema e Filme existem?) then (não)
+    :Exibir erro "Cinema ou Filme não encontrado";
+    stop
+endif
+if (Horário conflita com outra sessão na sala?) then (sim)
+    :Exibir erro "Conflito de horário";
+    stop
+endif
+:Sistema cria a sessão;
+:Sistema persiste no banco de dados;
+:Exibir mensagem de sucesso;
+stop
+@enduml
